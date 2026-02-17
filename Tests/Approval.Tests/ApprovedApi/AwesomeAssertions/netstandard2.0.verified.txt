@@ -166,6 +166,8 @@ namespace AwesomeAssertions
         [return: System.Diagnostics.CodeAnalysis.NotNull]
         public static AwesomeAssertions.Primitives.StringAssertions Should([System.Diagnostics.CodeAnalysis.NotNull] this string actualValue) { }
         [return: System.Diagnostics.CodeAnalysis.NotNull]
+        public static AwesomeAssertions.Collections.StringCollectionAssertions Should([System.Diagnostics.CodeAnalysis.NotNull] this string[] @this) { }
+        [return: System.Diagnostics.CodeAnalysis.NotNull]
         public static AwesomeAssertions.Numeric.NumericAssertions<uint> Should(this uint actualValue) { }
         [return: System.Diagnostics.CodeAnalysis.NotNull]
         public static AwesomeAssertions.Numeric.NullableNumericAssertions<uint> Should([System.Diagnostics.CodeAnalysis.NotNull] this uint? actualValue) { }
@@ -434,6 +436,19 @@ namespace AwesomeAssertions
     public abstract class OccurrenceConstraint
     {
         protected OccurrenceConstraint(int expectedCount) { }
+    }
+    public static class SpanAssertionsExtensions
+    {
+        [return: System.Diagnostics.CodeAnalysis.NotNull]
+        public static AwesomeAssertions.AndConstraint<TAssertions> BeEquivalentTo<TCollection, T, TAssertions, TExpectation>(this AwesomeAssertions.Collections.GenericCollectionAssertions<TCollection, T, TAssertions> self, System.ReadOnlySpan<TExpectation> expectation, string because = "", params object[] becauseArgs)
+            where TCollection : System.Collections.Generic.IEnumerable<T>
+            where TAssertions : AwesomeAssertions.Collections.GenericCollectionAssertions<TCollection, T, TAssertions> { }
+        [return: System.Diagnostics.CodeAnalysis.NotNull]
+        public static AwesomeAssertions.AndConstraint<TAssertions> BeEquivalentTo<TCollection, T, TAssertions, TExpectation>(this AwesomeAssertions.Collections.GenericCollectionAssertions<TCollection, T, TAssertions> self, System.ReadOnlySpan<TExpectation> expectation, System.Func<AwesomeAssertions.Equivalency.EquivalencyOptions<TExpectation>, AwesomeAssertions.Equivalency.EquivalencyOptions<TExpectation>> config, string because = "", params object[] becauseArgs)
+            where TCollection : System.Collections.Generic.IEnumerable<T>
+            where TAssertions : AwesomeAssertions.Collections.GenericCollectionAssertions<TCollection, T, TAssertions> { }
+        [return: System.Diagnostics.CodeAnalysis.NotNull]
+        public static AwesomeAssertions.Collections.GenericCollectionAssertions<T> Should<T>([System.Diagnostics.CodeAnalysis.NotNull] this System.ReadOnlySpan<T> actualValue) { }
     }
     public static class TypeEnumerableExtensions
     {

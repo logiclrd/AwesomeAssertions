@@ -372,6 +372,17 @@ public static class AssertionExtensions
     }
 
     /// <summary>
+    /// Returns an <see cref="StringCollectionAssertions"/> object that can be used to assert the
+    /// current <see cref="string"/>[].
+    /// </summary>
+    [Pure]
+    [return: NotNull]
+    public static StringCollectionAssertions Should([NotNull] this string[] @this)
+    {
+        return new StringCollectionAssertions(@this, AssertionChain.GetOrCreate());
+    }
+
+    /// <summary>
     /// Returns an <see cref="GenericDictionaryAssertions{TCollection, TKey, TValue}"/> object that can be used to assert the
     /// current <see cref="IDictionary{TKey, TValue}"/>.
     /// </summary>
