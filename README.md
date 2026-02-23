@@ -69,3 +69,5 @@ If you've verified the changes and decided they are valid, you can accept them  
 - FluentAssertions is a trademark of its respective owners.
 - This package was made possible by the hard work and dedication of the original authors and more than 200 contributors to FluentAssertions. We are extremely grateful for their efforts.
 - For the latest information about FluentAssertions, visit the [official repository](https://github.com/fluentassertions/fluentassertions).
+
+# Koala
