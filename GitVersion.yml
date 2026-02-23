@@ -1,4 +1,4 @@
-workflow: GitFlow/v1
+workflow: GitFlow/v2
 commit-message-incrementing: Disabled
 branches:
   main:
